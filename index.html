@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FirstCommit — POC</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fff;--card:#f1f4f8;--ink:#141a22;--mut:#5b6b7f;--acc:#2dbe8c;--onacc:#141a22;--line:#d5dbe3;--amb:#f5a524}
+html{scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a22;--card:#1f2a37;--ink:#f1f4f8;--mut:#a9b4c2;--line:#33414f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141a22;--card:#1f2a37;--ink:#f1f4f8;--mut:#a9b4c2;--line:#33414f;color-scheme:dark}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px 16px 100px}
+h1{font-size:22px;margin:4px 0 6px}h2{font-size:18px;margin:18px 0 8px}
+p{margin:6px 0}.mut{color:var(--mut);font-size:14px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--acc)}
+.card{background:var(--card);border-radius:12px;padding:14px;margin:10px 0}
+button.card{display:block;width:100%;text-align:left;border:0;color:inherit;font:inherit;cursor:pointer}
+button.card:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--acc);color:var(--onacc)}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font:700 16px system-ui,sans-serif;background:var(--acc);color:var(--onacc);cursor:pointer;margin-top:14px}
+.btn.sec{background:var(--card);color:var(--ink)}
+ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{flex:1 1 56px;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:10px;font:600 15px system-ui,sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+textarea{width:100%;min-height:80px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:10px;font:16px system-ui,sans-serif}
+pre{white-space:pre-wrap;background:var(--card);padding:12px;border-radius:10px;font-size:13px}
+.pf{border:2px dashed var(--acc);background:transparent}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],input[type=email]{width:100%;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:12px;font:16px system-ui,sans-serif}
+.err{color:#c0392b;font-size:14px;min-height:20px;margin-top:8px}
+.ck{display:flex;gap:10px;align-items:center;font-weight:400;margin-top:14px}.ck input{width:20px;height:20px;accent-color:#2dbe8c}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav button{flex:1;border:0;background:transparent;color:var(--mut);font:600 14px system-ui,sans-serif;padding:15px 4px;cursor:pointer}
+.nav button[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(--acc)}
+.ava{width:56px;height:56px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font:700 22px system-ui,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid .card{margin:0;text-align:center}.grid b{display:block;font-size:20px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const TASKS=[
+{id:1,t:"Telegram-бот для запису до барбершопу",biz:"Барбершоп",lvl:"Стандартна",price:3000,h:"10–12 год",st:"Python або JavaScript",
+ d:"Власник барбершопу хоче, щоб клієнти самі записувались через Telegram, а не телефоном.",
+ subs:["Команда /start і вибір послуги","Вибір дати й вільного часу","Підтвердження запису та нагадування за годину"],
+ acc:["Бот відповідає менш ніж за 2 секунди","Запис зберігається й видно власнику","Нагадування приходить вчасно"]},
+{id:2,t:"Односторінковий сайт для кав’ярні",biz:"Кав’ярня",lvl:"Базова",price:2500,h:"8 год",st:"HTML та CSS",
+ d:"Кав’ярні потрібна сторінка з меню, адресою, годинами роботи та кнопкою «Подзвонити».",
+ subs:["Верстка за готовим макетом","Адаптація під телефон","Публікація на безкоштовному хостингу"],
+ acc:["Сторінка коректна на телефоні й ПК","Меню й контакти актуальні","Сторінка відкривається за посиланням"]},
+{id:3,t:"Онлайн-оплата в інтернет-магазині",biz:"Інтернет-магазин",lvl:"Складна",price:4500,h:"16–20 год",st:"JavaScript, Node.js",
+ d:"Магазин приймає замовлення лише готівкою. Потрібно підключити оплату карткою.",
+ subs:["Підключення тестового режиму провайдера","Сторінка оплати й обробка статусу","Лист-підтвердження покупцеві"],
+ acc:["Тестова оплата проходить успішно","Статус замовлення оновлюється","Покупець отримує лист"]},
+{id:4,t:"Виправити помилки у формі замовлення",biz:"Студія декору",lvl:"Базова",price:1500,h:"3–4 год",st:"JavaScript",
+ d:"Форма на сайті студії не надсилає заявки з телефонів і втрачає частину полів.",
+ subs:["Відтворити помилку на телефоні","Виправити надсилання та валідацію","Перевірити на 3 пристроях"],
+ acc:["Заявка надходить з усіх пристроїв","Усі поля зберігаються","Є короткий опис змін"]},
+{id:5,t:"Парсер цін конкурентів у таблицю",biz:"Дрібна оптова торгівля",lvl:"Стандартна",price:3500,h:"12–14 год",st:"Python",
+ d:"Власниця магазину вручну копіює ціни конкурентів. Потрібен скрипт, що щодня збирає їх у таблицю.",
+ subs:["Зібрати ціни з 3 сайтів-конкурентів","Записати результат у таблицю Google","Налаштувати щоденний запуск"],
+ acc:["Скрипт збирає всі потрібні позиції","Дані потрапляють у таблицю щодня","Є коротка інструкція запуску"]},
+{id:6,t:"Виправити сайт на телефоні",biz:"Салон краси",lvl:"Базова",price:2000,h:"5–6 год",st:"HTML та CSS",
+ d:"На телефонах кнопка запису перекривається текстом, а галерея виходить за межі екрана.",
+ subs:["Знайти проблемні місця на 3 пристроях","Виправити верстку кнопки й галереї","Перевірити результат після змін"],
+ acc:["Кнопка запису завжди видима","Галерея не виходить за екран","Є скріншоти до й після"]}];
+const X={1:["Андрій К.","Back-end розробник, 8 років","4,9",7,"перелік послуг і години роботи, доступ до Telegram-акаунта","Bot API, збереження даних, нагадування"],
+2:["Ірина М.","Front-end розробниця, 6 років","4,8",5,"логотип, фото, текст меню","адаптивна верстка, публікація сайту"],
+3:["Максим Л.","Full-stack розробник, 9 років","4,9",10,"тестовий акаунт платіжного провайдера","платіжні API, обробка статусів"],
+4:["Олена Т.","QA та front-end, 5 років","4,7",3,"доступ до коду форми","відтворення помилок, валідація форм"],
+5:["Андрій К.","Back-end розробник, 8 років","4,9",8,"список сайтів і потрібних товарів","парсинг, робота з API таблиць"],
+6:["Ірина М.","Front-end розробниця, 6 років","4,8",4,"доступ до сайту","адаптивність, тестування на пристроях"]};
+const fl=x=>S.flt==="Усі"||x.lvl===S.flt;
+const DEMO=[["Правки в калькуляторі вартості","Завершено · ★ 5","+900 грн"],["Слайдер банерів для сайту","Завершено · ★ 4","+1 200 грн"],["Експорт замовлень у CSV","На перевірці у ментора","+1 800 грн"]];
+function filters(){return `<p class="mut">Привіт, ${esc(S.nm)}!</p><h2>Доступні задачі</h2><div class="chips">${["Усі","Базова","Стандартна","Складна"].map(v=>`<button class="chip" data-k="flt" data-v="${v}" aria-pressed="${S.flt===v}">${v}</button>`).join("")}</div>`}
+function nav(){return `<nav class="nav">${[["list","Задачі"],["orders","Мої задачі"],["profile","Профіль"]].map(([k,l])=>`<button data-nav="${k}"${S.step===k?' aria-current="page"':""}>${l}</button>`).join("")}</nav>`}
+function taskExtra(T){const m=X[T.id];return `<div class="card"><div class="row"><b>Ментор: ${esc(m[0])}</b><span class="mut">★ ${m[2]}</span></div><p class="mut">${esc(m[1])}</p></div><p><b>Термін:</b> ${m[3]} днів</p><p><b>Бізнес надасть:</b> ${esc(m[4])}</p><p><b>Чого навчишся:</b> ${esc(m[5])}</p>`}
+const S={step:"start",cur:null,t0:0,tPick:null,tClaim:null,seen:[],backs:0,conf:null,intent:null,nm:"",em:"",lvl:null,flt:"Усі",claimed:null,navs:0};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>n.toLocaleString("uk-UA")+" грн";
+const sec=()=>Math.round((performance.now()-S.t0)/1000);
+function go(step,cur){S.step=step;if(cur!==undefined)S.cur=cur;render();window.scrollTo(0,0)}
+function head(){return '<div class="logo"><span class="dot"></span>FirstCommit</div>'}
+function render(){
+ const a=$("app"),T=S.cur&&TASKS.find(x=>x.id===S.cur);let h=head();
+ if(S.step==="start"){
+  h+='<h1>Знайди першу реальну задачу</h1><p>Уяви, що ти початківець без досвіду й хочеш додати перший проєкт у портфоліо. Обери задачу, за яку ти справді взявся б, і розкажи своїми словами, що треба зробити.</p><button class="btn" id="go">Почати</button>';
+ }else if(S.step==="list"){
+  h+=filters()+TASKS.filter(fl).map(x=>`<button class="card" data-id="${x.id}"><div class="row"><b>${esc(x.t)}</b><span class="tag">${esc(x.lvl)}</span></div><p class="mut">${esc(x.biz)} · ${esc(x.h)} · ${esc(x.st)}</p><p><b>${money(x.price)}</b></p></button>`).join("");
+ }else if(S.step==="reg"){
+  h+=`<h1>Створи акаунт</h1><p class="mut">Демо-реєстрація: дані нікуди не надсилаються.</p><label for="nm">Імʼя</label><input type="text" id="nm" autocomplete="off" value="${esc(S.nm)}"><label for="em">Електронна пошта</label><input type="email" id="em" autocomplete="off" value="${esc(S.em)}"><label>Хто ти?</label><div class="chips">${["Студент","Випускник","Змінюю професію"].map(v=>`<button class="chip" data-k="lvl" data-v="${v}" aria-pressed="${S.lvl===v}">${v}</button>`).join("")}</div><label class="ck"><input type="checkbox" id="agree"> Погоджуюсь з умовами платформи</label><div class="err" id="err" role="alert"></div><button class="btn" id="signup">Створити акаунт</button>`;
+ }else if(S.step==="orders"){
+  const C=TASKS.find(x=>x.id===S.claimed);
+  h+=`<h1>Мої задачі</h1>`+(C?`<div class="card pf"><div class="row"><b>${esc(C.t)}</b><span class="tag">В роботі</span></div><p class="mut">Очікує підтвердження ментора · термін ${X[C.id][3]} днів</p><p>Ти отримаєш: <b>${money(C.price*0.6)}</b></p></div>`:`<p class="mut">Ти ще не взяв жодної задачі.</p>`)+`<h2>Приклад історії (демо-дані)</h2>`+DEMO.map(d=>`<div class="card"><div class="row"><b>${esc(d[0])}</b><b>${esc(d[2])}</b></div><p class="mut">${esc(d[1])}</p></div>`).join("");
+ }else if(S.step==="profile"){
+  const C=TASKS.find(x=>x.id===S.claimed),ini=(S.nm.trim()[0]||"?").toUpperCase();
+  h+=`<div class="row" style="justify-content:flex-start;gap:14px;align-items:center;margin-top:12px"><div class="ava">${esc(ini)}</div><div><h1 style="margin:0">${esc(S.nm)}</h1><p class="mut" style="margin:0">${esc(S.lvl)} · ${esc(S.em||"пошта не вказана")}</p></div></div><h2>Статистика</h2><div class="grid"><div class="card"><b>${C?1:0}</b><span class="mut">задач у роботі</span></div><div class="card"><b>—</b><span class="mut">рейтинг</span></div><div class="card"><b>0 грн</b><span class="mut">зароблено</span></div></div><h2>Портфоліо</h2>`+(C?`<div class="card pf"><b>${esc(C.t)}</b><p class="mut">${esc(C.biz)} · ${esc(C.st)} · в роботі</p></div>`:"")+DEMO.slice(0,2).map(d=>`<div class="card"><b>${esc(d[0])}</b><p class="mut">${esc(d[1])} · демо-запис</p></div>`).join("");
+ }else if(S.step==="task"){
+  h+=`<h1>${esc(T.t)}</h1><p class="mut">${esc(T.biz)} · ${esc(T.lvl)} · ${esc(T.h)} · ${esc(T.st)}</p><p>${esc(T.d)}</p>
+  ${taskExtra(T)}<h2>Підзадачі від ментора</h2><ul>${T.subs.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+  <h2>Критерії приймання</h2><ul>${T.acc.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+  <div class="card"><div class="row"><span>Ціна для бізнесу</span><b>${money(T.price)}</b></div><div class="row"><span>Ти отримаєш (60%)</span><b>${money(T.price*0.6)}</b></div><p class="mut">Оплата надходить після того, як бізнес прийняв результат.</p></div>
+  <button class="btn" id="claim">Взяти задачу</button><button class="btn sec" id="back">Назад до списку</button>`;
+ }else if(S.step==="done"){
+  h+=`<h1>Задачу взято</h1><p>Ментор уже бачить твою заявку й допоможе на кожному кроці.</p><div class="card pf"><p class="mut">Так виглядатиме запис у твоєму портфоліо</p><b>${esc(T.t)}</b><p class="mut">${esc(T.biz)} · ${esc(T.st)}</p><p>Відгук клієнта: <i>з’явиться після приймання</i></p><p>Review ментора: <i>з’явиться після перевірки коду</i></p></div><button class="btn" id="fin">Перейти до запитань</button>`;
+ }else if(S.step==="survey"){
+  const chips=(k,vals)=>`<div class="chips">${vals.map(v=>`<button class="chip" data-k="${k}" data-v="${esc(v)}" aria-pressed="${S[k]===v}">${esc(v)}</button>`).join("")}</div>`;
+  h+=`<h1>Кілька запитань</h1><h2>Наскільки ти впевнений, що зміг би виконати цю задачу?</h2>${chips("conf",["1","2","3","4","5"])}<p class="mut">1 — зовсім ні, 5 — повністю впевнений</p>
+  <h2>Чи взявся б ти за реальну задачу на такій платформі?</h2>${chips("intent",["Так","Можливо","Ні"])}
+  <h2>Що було незрозумілим або заважало?</h2><textarea id="note" aria-label="Що було незрозумілим"></textarea><button class="btn" id="res">Показати результат сесії</button>`;
+ }else{
+  const txt=summary();
+  h+=`<h1>Результат сесії</h1><p class="mut">Скопіюй цей текст і збережи в таблиці спостережень.</p><pre id="out">${esc(txt)}</pre><button class="btn" id="copy">Скопіювати</button><button class="btn sec" id="again">Нова сесія</button>`;
+ }
+ if(["list","orders","profile"].includes(S.step))h+=nav();
+ a.innerHTML=h;bind();
+}
+function summary(){
+ const T=S.cur&&TASKS.find(x=>x.id===S.cur),n=($("note")||{}).value||S.note||"";S.note=n;
+ return["Рівень учасника: "+(S.lvl||"—"),"Обрана задача: "+(T?T.t:"—"),"Переходів у кабінет/історію: "+S.navs,"Переглянуто задач: "+S.seen.length+" ("+S.seen.join(", ")+")","Повернень до списку: "+S.backs,
+ "Час до першого відкриття задачі: "+(S.tPick??"—")+" с","Час до рішення «взяти»: "+(S.tClaim??"—")+" с",
+ "Впевненість (1–5): "+(S.conf??"—"),"Готовність взяти реальну задачу: "+(S.intent??"—"),"Коментар: "+(n||"—")].join("\n");
+}
+function bind(){
+ const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+ on("go",()=>go("reg"));
+ on("signup",()=>{S.nm=$("nm").value.trim();S.em=$("em").value.trim();const e=$("err");
+  if(!S.nm)return e.textContent="Вкажи імʼя";if(!S.lvl)return e.textContent="Обери, хто ти";if(!$("agree").checked)return e.textContent="Потрібна згода з умовами";
+  S.t0=performance.now();go("list")});
+ document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{S.navs++;go(b.dataset.nav)});
+ document.querySelectorAll("button.card[data-id]").forEach(b=>b.onclick=()=>{const id=+b.dataset.id;if(S.tPick===null)S.tPick=sec();if(!S.seen.includes(id))S.seen.push(id);go("task",id)});
+ on("back",()=>{S.backs++;go("list")});
+ on("claim",()=>{S.tClaim=sec();S.claimed=S.cur;go("done")});
+ on("fin",()=>go("survey"));
+ document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{S.note=($("note")||{}).value||S.note;if($("nm")){S.nm=$("nm").value;S.em=$("em").value}S[b.dataset.k]=b.dataset.v;render()});
+ const ta=$("note");if(ta)ta.value=S.note||"";
+ on("res",()=>go("result"));
+ on("copy",async()=>{const t=$("out").textContent;try{await navigator.clipboard.writeText(t);$("copy").textContent="Скопійовано"}catch(e){const r=document.createRange();r.selectNodeContents($("out"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("copy").textContent="Виділено — скопіюй вручну"}});
+ on("again",()=>{Object.assign(S,{step:"start",cur:null,t0:0,tPick:null,tClaim:null,seen:[],backs:0,conf:null,intent:null,note:"",nm:"",em:"",lvl:null,flt:"Усі",claimed:null,navs:0});render()});
+}
+render();
+</script>
+</body>
+</html>
