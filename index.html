@@ -40,6 +40,30 @@ input[type=text],input[type=email]{width:100%;border:2px solid var(--line);borde
 .nav button[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(--acc)}
 .ava{width:56px;height:56px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font:700 22px system-ui,sans-serif}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid .card{margin:0;text-align:center}.grid b{display:block;font-size:20px}
+
+:root{--bg:#f6f7fb;--card:#fff;--ink:#14172b;--mut:#626a85;--acc:#4f46e5;--onacc:#fff;--line:#e2e5f1;--acc2:#10b981;--soft:#eceafd;--sh:0 4px 18px rgba(40,40,120,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1020;--card:#181b33;--ink:#eef0ff;--mut:#9ea5c7;--acc:#8b87ff;--onacc:#0e1020;--line:#2a2e52;--soft:#25284a;--sh:none}}
+:root[data-theme="dark"]{--bg:#0e1020;--card:#181b33;--ink:#eef0ff;--mut:#9ea5c7;--acc:#8b87ff;--onacc:#0e1020;--line:#2a2e52;--soft:#25284a;--sh:none}
+body{background:radial-gradient(900px 400px at 100% -10%,var(--soft),transparent 60%),var(--bg)}
+.logo{font-size:18px;letter-spacing:-.2px;padding:6px 0 10px}
+.dot{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 2px 8px rgba(79,70,229,.35)}
+h1{font-size:26px;letter-spacing:-.4px;line-height:1.2}h1.big{font-size:32px;margin:18px 0 10px;background:linear-gradient(120deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--sh)}
+button.card{transition:transform .15s,border-color .15s}button.card:hover{transform:translateY(-2px);border-color:var(--acc)}
+.tag{background:var(--soft);color:var(--acc);border:1px solid var(--line)}
+.price{font-weight:800;font-size:18px;color:var(--acc2);margin:8px 0 0}
+.btn{background:linear-gradient(135deg,var(--acc),#7c5cf0);color:#fff;border-radius:14px;padding:15px;box-shadow:0 6px 16px rgba(79,70,229,.3);transition:transform .15s}.btn:active{transform:scale(.98)}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.chip{border-radius:12px;background:var(--card)}.chip[aria-pressed="true"]{background:var(--soft);border-color:var(--acc);color:var(--acc)}
+input[type=text],input[type=email],textarea{border-radius:12px;background:var(--card);margin-top:0}input:focus,textarea:focus{outline:3px solid var(--soft);border-color:var(--acc)}
+.chips+input,.chips+.drop,.drop+p+input,input+textarea{margin-top:10px}
+.drop{display:block;border:2px dashed var(--acc);border-radius:14px;padding:18px;text-align:center;color:var(--acc);font-weight:600;background:var(--soft);cursor:pointer;margin-top:10px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}.steps span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:14px;font-weight:600}
+.pf{border:2px dashed var(--acc);background:var(--soft)}
+.nav{background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.nav button[aria-current="page"]{color:var(--acc);box-shadow:inset 0 3px 0 var(--acc)}
+.ava{width:64px;height:64px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
+.ck input{accent-color:#4f46e5}
 </style>
 </head>
 <body>
@@ -78,10 +102,14 @@ const X={1:["Андрій К.","Back-end розробник, 8 років","4,9"
 6:["Ірина М.","Front-end розробниця, 6 років","4,8",4,"доступ до сайту","адаптивність, тестування на пристроях"]};
 const fl=x=>S.flt==="Усі"||x.lvl===S.flt;
 const DEMO=[["Правки в калькуляторі вартості","Завершено · ★ 5","+900 грн"],["Слайдер банерів для сайту","Завершено · ★ 4","+1 200 грн"],["Експорт замовлень у CSV","На перевірці у ментора","+1 800 грн"]];
+function cvBlock(){const m=S.cvMode;
+return `<label>Резюме <span class="mut">(необовʼязково)</span></label><div class="chips">${[["upload","📎 Завантажити"],["build","✍️ Створити"],["skip","Пізніше"]].map(([k,l])=>`<button class="chip" data-k="cvMode" data-v="${k}" aria-pressed="${m===k}">${l}</button>`).join("")}</div>`+(m==="upload"?`<label class="drop" for="cvf"><span id="cvn">${esc(S.cvName||"Обери файл PDF або DOCX")}</span><input type="file" id="cvf" accept=".pdf,.doc,.docx" hidden></label><p class="mut">Демо: файл нікуди не надсилається.</p>`:"")+(m==="build"?`<input type="text" id="pos" placeholder="Бажана посада, напр. Junior Front-end" value="${esc(S.pos)}"><textarea id="skl" placeholder="Навички: HTML, CSS, JavaScript…">${esc(S.skl)}</textarea>`:"")}
+function eduCv(){const cv=S.cvMode==="upload"&&S.cvName?`📎 ${esc(S.cvName)}`:S.cvMode==="build"&&(S.pos||S.skl)?`✍️ <b>${esc(S.pos||"Резюме")}</b>${S.skl?`<br><span class="mut">${esc(S.skl)}</span>`:""}`:null;
+return `<h2>Про мене</h2><div class="card"><p class="mut">🎓 Навчання</p><b>${esc(S.edu||"Не вказано")}</b></div><div class="card"><div class="row"><span class="mut">📄 Резюме</span>${cv?'<span class="tag">Додано</span>':""}</div><p>${cv||'<span class="mut">Резюме ще не додано</span>'}</p></div>`}
 function filters(){return `<p class="mut">Привіт, ${esc(S.nm)}!</p><h2>Доступні задачі</h2><div class="chips">${["Усі","Базова","Стандартна","Складна"].map(v=>`<button class="chip" data-k="flt" data-v="${v}" aria-pressed="${S.flt===v}">${v}</button>`).join("")}</div>`}
-function nav(){return `<nav class="nav">${[["list","Задачі"],["orders","Мої задачі"],["profile","Профіль"]].map(([k,l])=>`<button data-nav="${k}"${S.step===k?' aria-current="page"':""}>${l}</button>`).join("")}</nav>`}
+function nav(){return `<nav class="nav">${[["list","📋 Задачі"],["orders","💼 Мої задачі"],["profile","👤 Профіль"]].map(([k,l])=>`<button data-nav="${k}"${S.step===k?' aria-current="page"':""}>${l}</button>`).join("")}</nav>`}
 function taskExtra(T){const m=X[T.id];return `<div class="card"><div class="row"><b>Ментор: ${esc(m[0])}</b><span class="mut">★ ${m[2]}</span></div><p class="mut">${esc(m[1])}</p></div><p><b>Термін:</b> ${m[3]} днів</p><p><b>Бізнес надасть:</b> ${esc(m[4])}</p><p><b>Чого навчишся:</b> ${esc(m[5])}</p>`}
-const S={step:"start",cur:null,t0:0,tPick:null,tClaim:null,seen:[],backs:0,conf:null,intent:null,nm:"",em:"",lvl:null,flt:"Усі",claimed:null,navs:0};
+const S={step:"start",cur:null,t0:0,tPick:null,tClaim:null,seen:[],backs:0,conf:null,intent:null,nm:"",em:"",lvl:null,flt:"Усі",claimed:null,navs:0,edu:"",cvMode:null,cvName:"",pos:"",skl:""};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>n.toLocaleString("uk-UA")+" грн";
@@ -91,17 +119,17 @@ function head(){return '<div class="logo"><span class="dot"></span>FirstCommit</
 function render(){
  const a=$("app"),T=S.cur&&TASKS.find(x=>x.id===S.cur);let h=head();
  if(S.step==="start"){
-  h+='<h1>Знайди першу реальну задачу</h1><p>Уяви, що ти початківець без досвіду й хочеш додати перший проєкт у портфоліо. Обери задачу, за яку ти справді взявся б, і розкажи своїми словами, що треба зробити.</p><button class="btn" id="go">Почати</button>';
+  h+='<h1 class="big">Знайди першу реальну задачу</h1><p>Уяви, що ти початківець без досвіду й хочеш додати перший проєкт у портфоліо. Обери задачу, за яку ти справді взявся б, і розкажи своїми словами, що треба зробити.</p><div class="steps"><span>🧩 Підзадачі</span><span>✅ Критерії</span><span>💰 Ціна</span></div><button class="btn" id="go">Почати</button>';
  }else if(S.step==="list"){
-  h+=filters()+TASKS.filter(fl).map(x=>`<button class="card" data-id="${x.id}"><div class="row"><b>${esc(x.t)}</b><span class="tag">${esc(x.lvl)}</span></div><p class="mut">${esc(x.biz)} · ${esc(x.h)} · ${esc(x.st)}</p><p><b>${money(x.price)}</b></p></button>`).join("");
+  h+=filters()+TASKS.filter(fl).map(x=>`<button class="card" data-id="${x.id}"><div class="row"><b>${esc(x.t)}</b><span class="tag">${esc(x.lvl)}</span></div><p class="mut">${esc(x.biz)} · ${esc(x.h)} · ${esc(x.st)}</p><p class="price">${money(x.price)}</p></button>`).join("");
  }else if(S.step==="reg"){
-  h+=`<h1>Створи акаунт</h1><p class="mut">Демо-реєстрація: дані нікуди не надсилаються.</p><label for="nm">Імʼя</label><input type="text" id="nm" autocomplete="off" value="${esc(S.nm)}"><label for="em">Електронна пошта</label><input type="email" id="em" autocomplete="off" value="${esc(S.em)}"><label>Хто ти?</label><div class="chips">${["Студент","Випускник","Змінюю професію"].map(v=>`<button class="chip" data-k="lvl" data-v="${v}" aria-pressed="${S.lvl===v}">${v}</button>`).join("")}</div><label class="ck"><input type="checkbox" id="agree"> Погоджуюсь з умовами платформи</label><div class="err" id="err" role="alert"></div><button class="btn" id="signup">Створити акаунт</button>`;
+  h+=`<h1>Створи акаунт</h1><p class="mut">Демо-реєстрація: дані нікуди не надсилаються.</p><label for="nm">Імʼя</label><input type="text" id="nm" autocomplete="off" value="${esc(S.nm)}"><label for="em">Електронна пошта</label><input type="email" id="em" autocomplete="off" value="${esc(S.em)}"><label for="edu">Місце навчання</label><input type="text" id="edu" placeholder="Університет, спеціальність, курс" autocomplete="off" value="${esc(S.edu)}"><label>Хто ти?</label><div class="chips">${["Студент","Випускник","Змінюю професію"].map(v=>`<button class="chip" data-k="lvl" data-v="${v}" aria-pressed="${S.lvl===v}">${v}</button>`).join("")}</div>${cvBlock()}<label class="ck"><input type="checkbox" id="agree"> Погоджуюсь з умовами платформи</label><div class="err" id="err" role="alert"></div><button class="btn" id="signup">Створити акаунт</button>`;
  }else if(S.step==="orders"){
   const C=TASKS.find(x=>x.id===S.claimed);
   h+=`<h1>Мої задачі</h1>`+(C?`<div class="card pf"><div class="row"><b>${esc(C.t)}</b><span class="tag">В роботі</span></div><p class="mut">Очікує підтвердження ментора · термін ${X[C.id][3]} днів</p><p>Ти отримаєш: <b>${money(C.price*0.6)}</b></p></div>`:`<p class="mut">Ти ще не взяв жодної задачі.</p>`)+`<h2>Приклад історії (демо-дані)</h2>`+DEMO.map(d=>`<div class="card"><div class="row"><b>${esc(d[0])}</b><b>${esc(d[2])}</b></div><p class="mut">${esc(d[1])}</p></div>`).join("");
  }else if(S.step==="profile"){
   const C=TASKS.find(x=>x.id===S.claimed),ini=(S.nm.trim()[0]||"?").toUpperCase();
-  h+=`<div class="row" style="justify-content:flex-start;gap:14px;align-items:center;margin-top:12px"><div class="ava">${esc(ini)}</div><div><h1 style="margin:0">${esc(S.nm)}</h1><p class="mut" style="margin:0">${esc(S.lvl)} · ${esc(S.em||"пошта не вказана")}</p></div></div><h2>Статистика</h2><div class="grid"><div class="card"><b>${C?1:0}</b><span class="mut">задач у роботі</span></div><div class="card"><b>—</b><span class="mut">рейтинг</span></div><div class="card"><b>0 грн</b><span class="mut">зароблено</span></div></div><h2>Портфоліо</h2>`+(C?`<div class="card pf"><b>${esc(C.t)}</b><p class="mut">${esc(C.biz)} · ${esc(C.st)} · в роботі</p></div>`:"")+DEMO.slice(0,2).map(d=>`<div class="card"><b>${esc(d[0])}</b><p class="mut">${esc(d[1])} · демо-запис</p></div>`).join("");
+  h+=`<div class="row" style="justify-content:flex-start;gap:14px;align-items:center;margin-top:12px"><div class="ava">${esc(ini)}</div><div><h1 style="margin:0">${esc(S.nm)}</h1><p class="mut" style="margin:0">${esc(S.lvl)} · ${esc(S.em||"пошта не вказана")}</p></div></div>${eduCv()}<h2>Статистика</h2><div class="grid"><div class="card"><b>${C?1:0}</b><span class="mut">задач у роботі</span></div><div class="card"><b>—</b><span class="mut">рейтинг</span></div><div class="card"><b>0 грн</b><span class="mut">зароблено</span></div></div><h2>Портфоліо</h2>`+(C?`<div class="card pf"><b>${esc(C.t)}</b><p class="mut">${esc(C.biz)} · ${esc(C.st)} · в роботі</p></div>`:"")+DEMO.slice(0,2).map(d=>`<div class="card"><b>${esc(d[0])}</b><p class="mut">${esc(d[1])} · демо-запис</p></div>`).join("");
  }else if(S.step==="task"){
   h+=`<h1>${esc(T.t)}</h1><p class="mut">${esc(T.biz)} · ${esc(T.lvl)} · ${esc(T.h)} · ${esc(T.st)}</p><p>${esc(T.d)}</p>
   ${taskExtra(T)}<h2>Підзадачі від ментора</h2><ul>${T.subs.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
@@ -131,7 +159,7 @@ function summary(){
 function bind(){
  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
  on("go",()=>go("reg"));
- on("signup",()=>{S.nm=$("nm").value.trim();S.em=$("em").value.trim();const e=$("err");
+ on("signup",()=>{S.nm=$("nm").value.trim();S.em=$("em").value.trim();S.edu=$("edu").value.trim();if($("pos")){S.pos=$("pos").value.trim();S.skl=$("skl").value.trim()}const e=$("err");
   if(!S.nm)return e.textContent="Вкажи імʼя";if(!S.lvl)return e.textContent="Обери, хто ти";if(!$("agree").checked)return e.textContent="Потрібна згода з умовами";
   S.t0=performance.now();go("list")});
  document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{S.navs++;go(b.dataset.nav)});
@@ -139,11 +167,12 @@ function bind(){
  on("back",()=>{S.backs++;go("list")});
  on("claim",()=>{S.tClaim=sec();S.claimed=S.cur;go("done")});
  on("fin",()=>go("survey"));
- document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{S.note=($("note")||{}).value||S.note;if($("nm")){S.nm=$("nm").value;S.em=$("em").value}S[b.dataset.k]=b.dataset.v;render()});
+ document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{S.note=($("note")||{}).value||S.note;if($("nm")){S.nm=$("nm").value;S.em=$("em").value;S.edu=$("edu").value;if($("pos")){S.pos=$("pos").value;S.skl=$("skl").value}}S[b.dataset.k]=b.dataset.v;render()});
+ const cf=$("cvf");if(cf)cf.onchange=()=>{S.cvName=cf.files[0]?cf.files[0].name:"";$("cvn").textContent=S.cvName||"Обери файл PDF або DOCX"};
  const ta=$("note");if(ta)ta.value=S.note||"";
  on("res",()=>go("result"));
  on("copy",async()=>{const t=$("out").textContent;try{await navigator.clipboard.writeText(t);$("copy").textContent="Скопійовано"}catch(e){const r=document.createRange();r.selectNodeContents($("out"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("copy").textContent="Виділено — скопіюй вручну"}});
- on("again",()=>{Object.assign(S,{step:"start",cur:null,t0:0,tPick:null,tClaim:null,seen:[],backs:0,conf:null,intent:null,note:"",nm:"",em:"",lvl:null,flt:"Усі",claimed:null,navs:0});render()});
+ on("again",()=>{Object.assign(S,{step:"start",cur:null,t0:0,tPick:null,tClaim:null,seen:[],backs:0,conf:null,intent:null,note:"",nm:"",em:"",lvl:null,flt:"Усі",claimed:null,navs:0,edu:"",cvMode:null,cvName:"",pos:"",skl:""});render()});
 }
 render();
 </script>
